@@ -21,7 +21,7 @@ android {
         trackingCandidate {
             initWith debug
             applicationIdSuffix '.trackingcandidate'
-            versionNameSuffix '-partial-markers-c3.2'
+            versionNameSuffix '-partial-markers-c3.3'
             buildConfigField 'boolean', 'PARTIAL_MARKER_CANDIDATE', 'true'
             manifestPlaceholders = [appLabel: 'AR Assembly Tracking']
             matchingFallbacks = ['debug']

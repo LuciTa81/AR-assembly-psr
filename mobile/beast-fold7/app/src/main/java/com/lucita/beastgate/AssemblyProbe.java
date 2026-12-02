@@ -3,6 +3,7 @@ package com.lucita.beastgate;
 /** Bounded timed guidance, not a fastening/torque verifier. All calls use the UI thread. */
 final class AssemblyProbe {
     static final long WORKING_CUE_DELAY_MS=4000;
+    private static final long MAX_NEAR_GAP_MS=600;
     enum Phase { APPROACH, WORKING, RELEASE }
     private int target;
     private Phase phase=Phase.APPROACH;
@@ -36,8 +37,9 @@ final class AssemblyProbe {
         if(!near){holdMs=0;lastNear=-1;previousNear=false;phase=Phase.APPROACH;return;}
         if(lastNear>=0){
             long gap=frame-lastNear;
-            if(gap>600)holdMs=0;
-            else if(previousNear&&gap<=350)holdMs+=gap;
+            if(gap>MAX_NEAR_GAP_MS)holdMs=0;
+            // Detector cadence can exceed 350ms; count only consecutive valid near samples.
+            else if(previousNear)holdMs+=gap;
         }
         lastNear=frame;previousNear=true;phase=Phase.WORKING;
         if(holdMs>=800){holdMs=800;armedAt=now;}
