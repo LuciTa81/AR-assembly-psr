@@ -10,6 +10,10 @@ AR 안경으로 조립 위치와 작업 순서를 안내하고, 웹에서 작업
 
 [모바일 소스](mobile/beast-fold7/) · [전시 버전 기록](checkpoints/2026-11-26/README.md) · [착용·통합 시험 기록](mobile/beast-fold7/docs/PARTIAL_TRACKING_C32_20261125.md)
 
+**전시 배포:** [AI Assembly Guide 웹 관제](https://ar-assembly-supervisor.vercel.app)
+
+전시가 끝난 뒤에도 로그인 화면은 열어두었습니다. 실시간 관제와 작업 기록·저장 영상 조회는 중지했으며, 휴대폰의 단독 AR 안내는 계속 사용할 수 있습니다.
+
 ## 사용 흐름
 
 상자 배치 → 뚜껑 닫기 → 나사 A → B → C → D → 최종 확인
